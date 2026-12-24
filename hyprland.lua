@@ -154,6 +154,7 @@ hl.device({
 local mainMod = "SUPER"
 
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.exec_cmd(terminal .. " pi"))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(
 	mainMod .. " + SHIFT + Q",
@@ -162,18 +163,32 @@ hl.bind(
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(terminal .. " nvim ."))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(terminal .. " -D ~/.config/nvim pi"))
+hl.bind(mainMod .. " + CTRL + SHIFT + V", hl.dsp.exec_cmd(terminal .. " nvim ~/.config/nvim"))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(terminal .. " pi"))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(terminal .. " -D ~/.pi/agent pi"))
 hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd(terminal .. " -D ~/.config/hypr pi"))
+hl.bind(mainMod .. " + CTRL + SHIFT + H", hl.dsp.exec_cmd(terminal .. " nvim ~/.config/hypr/hyprland.lua"))
 hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd(terminal .. " -D ~/.config/git pi"))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(terminal .. " -D ~/.config/foot pi"))
+hl.bind(mainMod .. " + SHIFT + J", hl.dsp.exec_cmd(terminal .. " -D ~/job-offer-searcher pi"))
 hl.bind(mainMod .. " + J", hl.dsp.layout("cyclenext"))
 hl.bind(mainMod .. " + K", hl.dsp.layout("cycleprev"))
 hl.bind(mainMod .. " + H", hl.dsp.layout("mfact -0.05"), { repeating = true })
 hl.bind(mainMod .. " + L", hl.dsp.layout("mfact +0.05"), { repeating = true })
 hl.bind(mainMod .. " + SPACE", hl.dsp.layout("swapwithmaster ignoremaster"))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("firefox"))
+hl.bind(mainMod .. " + F1", function()
+	local laptop = hl.get_monitor("eDP-1")
+	hl.monitor({
+		output = "eDP-1",
+		mode = "preferred",
+		position = "auto",
+		scale = 1,
+		disabled = laptop ~= nil,
+	})
+end)
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("thunderbird"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("signal-desktop"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("vesktop"))
@@ -223,6 +238,10 @@ hl.bind(
 )
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+hl.bind("SHIFT + XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 100%"), { locked = true })
+hl.bind("SHIFT + XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 0"), { locked = true })
+hl.bind("SHIFT + XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 1"), { locked = true })
+hl.bind("SHIFT + XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 0"), { locked = true })
 
 local suppressMaximizeRule = hl.window_rule({
 	name = "suppress-maximize-events",
@@ -253,6 +272,5 @@ hl.window_rule({
 	float = true,
 })
 
--- HyprEmoji config
 package.path = package.path .. ";" .. os.getenv("HOME") .. "/.config/hypremoji/?.lua"
 require("hypremoji")
