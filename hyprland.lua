@@ -153,6 +153,17 @@ hl.device({
 
 local mainMod = "SUPER"
 
+local function toggleLaptopMonitor()
+	local laptop = hl.get_monitor("eDP-1")
+	hl.monitor({
+		output = "eDP-1",
+		mode = "preferred",
+		position = "auto",
+		scale = 1,
+		disabled = laptop ~= nil,
+	})
+end
+
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + SHIFT + RETURN", hl.dsp.exec_cmd(terminal .. " pi"))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
@@ -180,16 +191,7 @@ hl.bind(mainMod .. " + H", hl.dsp.layout("mfact -0.05"), { repeating = true })
 hl.bind(mainMod .. " + L", hl.dsp.layout("mfact +0.05"), { repeating = true })
 hl.bind(mainMod .. " + SPACE", hl.dsp.layout("swapwithmaster ignoremaster"))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("firefox"))
-hl.bind(mainMod .. " + F1", function()
-	local laptop = hl.get_monitor("eDP-1")
-	hl.monitor({
-		output = "eDP-1",
-		mode = "preferred",
-		position = "auto",
-		scale = 1,
-		disabled = laptop ~= nil,
-	})
-end)
+hl.bind(mainMod .. " + F1", toggleLaptopMonitor)
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("thunderbird"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("signal-desktop"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("vesktop"))
