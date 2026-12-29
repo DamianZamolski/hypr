@@ -185,6 +185,8 @@ hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd(terminal .. " -D ~/.config/gi
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(terminal .. " -D ~/.config/foot pi"))
 hl.bind(mainMod .. " + SHIFT + J", hl.dsp.exec_cmd(terminal .. " -D ~/job-offer-searcher pi"))
 hl.bind(mainMod .. " + CTRL + SHIFT + J", hl.dsp.exec_cmd(terminal .. " -D ~/job-offer-searcher nvim ."))
+hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(terminal .. " -D ~/game/api pi"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(terminal .. " -D ~/game/web pi"))
 hl.bind(mainMod .. " + J", hl.dsp.layout("cyclenext"))
 hl.bind(mainMod .. " + K", hl.dsp.layout("cycleprev"))
 hl.bind(mainMod .. " + H", hl.dsp.layout("mfact -0.05"), { repeating = true })
