@@ -183,6 +183,7 @@ hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd(terminal .. " -D ~/.config/hy
 hl.bind(mainMod .. " + CTRL + SHIFT + H", hl.dsp.exec_cmd(terminal .. " nvim ~/.config/hypr/hyprland.lua"))
 hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd(terminal .. " -D ~/game pi"))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.exec_cmd(terminal .. " -D ~/.config/foot pi"))
+hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd(terminal .. " -D ~/.config/zsh pi"))
 hl.bind(mainMod .. " + SHIFT + J", hl.dsp.exec_cmd(terminal .. " -D ~/job-offer-searcher pi"))
 hl.bind(mainMod .. " + CTRL + SHIFT + J", hl.dsp.exec_cmd(terminal .. " -D ~/job-offer-searcher nvim ."))
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(terminal .. " -D ~/game/api pi"))
