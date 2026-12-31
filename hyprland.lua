@@ -208,6 +208,9 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("signal-desktop"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("vesktop"))
 
 hl.bind("Print", hl.dsp.exec_cmd("hyprscreenshot"))
+hl.bind("SHIFT + Print", function()
+	hl.exec_cmd("hyprscreenshot --action copy --monitor " .. hl.get_active_monitor().name)
+end)
 
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
