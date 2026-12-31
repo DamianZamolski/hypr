@@ -207,11 +207,7 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("thunderbird"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("signal-desktop"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("vesktop"))
 
-hl.bind(
-	"Print",
-	hl.dsp.exec_cmd('hyprscreenshot -m "$(hyprctl activeworkspace -j | jq --raw-output .monitor)" --action copy')
-)
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprscreenshot --action copy"))
+hl.bind("Print", hl.dsp.exec_cmd("hyprscreenshot"))
 
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
