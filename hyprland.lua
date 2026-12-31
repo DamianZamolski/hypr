@@ -165,7 +165,7 @@ local function toggleLaptopMonitor()
 end
 
 local function thenShell(cmd, dir)
-	local cd = dir and (" -D " .. dir) or ""
+	local cd = dir and (" --working-directory " .. dir) or ""
 	return hl.dsp.exec_cmd(terminal .. cd .. " zsh -c '" .. cmd .. "; exec zsh'")
 end
 
@@ -207,7 +207,10 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("thunderbird"))
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("signal-desktop"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("vesktop"))
 
-hl.bind("Print", hl.dsp.exec_cmd('hyprscreenshot -m "$(hyprctl activeworkspace -j | jq -r .monitor)" --action copy'))
+hl.bind(
+	"Print",
+	hl.dsp.exec_cmd('hyprscreenshot -m "$(hyprctl activeworkspace -j | jq --raw-output .monitor)" --action copy')
+)
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprscreenshot --action copy"))
 
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
@@ -232,7 +235,7 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 hl.bind(
 	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
+	hl.dsp.exec_cmd("wpctl set-volume --limit 1 @DEFAULT_AUDIO_SINK@ 5%+"),
 	{ locked = true, repeating = true }
 )
 hl.bind(
@@ -250,8 +253,16 @@ hl.bind(
 	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
 	{ locked = true, repeating = true }
 )
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+hl.bind(
+	"XF86MonBrightnessUp",
+	hl.dsp.exec_cmd("brightnessctl --exponent=4 --min-value=2 set 5%+"),
+	{ locked = true, repeating = true }
+)
+hl.bind(
+	"XF86MonBrightnessDown",
+	hl.dsp.exec_cmd("brightnessctl --exponent=4 --min-value=2 set 5%-"),
+	{ locked = true, repeating = true }
+)
 hl.bind("SHIFT + XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl set 100%"), { locked = true })
 hl.bind("SHIFT + XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 0"), { locked = true })
 hl.bind("SHIFT + XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 1"), { locked = true })
